@@ -21,6 +21,8 @@ Keynote (.key) ファイルのすべてのテキストフォントを任意の P
 - [x] バックアップ管理
 - [x] PostScript フォント名一覧取得
 - [x] 任意の PATH ディレクトリから実行できるランチャーと登録スクリプト
+- [x] GitHub 公開向け README
+- [x] MIT License
 
 ### 未実装・TODO
 

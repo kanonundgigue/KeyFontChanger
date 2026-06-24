@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+.claude/settings.local.json
 output/
 *.key.bak
 *.tmp.key
