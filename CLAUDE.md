@@ -19,21 +19,24 @@
 # 依存関係インストール
 uv sync
 
+# PATH に登録（デフォルト: ~/.local/bin/key-font-changer）
+./scripts/install-command.sh
+
 # フォント一括変更（両ステージ）
-uv run key-font-changer change presentation.key HiraginoSans-W3
+key-font-changer change presentation.key HiraginoSans-W3
 
 # Stage 1 のみ（Keynote が開いているとき）
-uv run key-font-changer change presentation.key HiraginoSans-W3 --stage1-only
+key-font-changer change presentation.key HiraginoSans-W3 --stage1-only
 
 # Stage 2 のみ（Keynote を閉じてから実行）
-uv run key-font-changer change presentation.key HiraginoSans-W3 --stage2-only
+key-font-changer change presentation.key HiraginoSans-W3 --stage2-only
 
 # インストール済みフォントの PostScript 名一覧
-uv run key-font-changer list-fonts
-uv run key-font-changer list-fonts --filter Hiragino
+key-font-changer list-fonts
+key-font-changer list-fonts --filter Hiragino
 
 # 変更結果の検証
-uv run key-font-changer verify presentation.key HiraginoSans-W3
+key-font-changer verify presentation.key HiraginoSans-W3
 ```
 
 ## アーキテクチャ
@@ -46,6 +49,10 @@ src/key_font_changer/
 ├── backup.py       # バックアップ作成・管理
 └── fonts.py        # fc-list で PostScript フォント名列挙
 ```
+
+PATH に登録して使うランチャーは `bin/key-font-changer`、登録用スクリプトは
+`scripts/install-command.sh`。ランチャーは任意の PATH ディレクトリからの
+シンボリックリンク実行を想定し、実体の場所からプロジェクトルートを解決する。
 
 ## 重要な落とし穴・設計制約
 
